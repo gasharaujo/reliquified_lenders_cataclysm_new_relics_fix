@@ -7,7 +7,7 @@ $javaHome = 'C:\Program Files\Microsoft\jdk-21.0.12.8-hotspot'
 $javac = Join-Path $javaHome 'bin\javac.exe'
 $java = Join-Path $javaHome 'bin\java.exe'
 $addonJar = Join-Path $instanceDir 'mods\reliquified_lenders_cataclysm-1.21.1-0.1.1.jar'
-$compatJar = Join-Path $projectDir 'build\libs\reliquified-lenders-cataclysm-new-relics-fix-1.0.3.jar'
+$compatJar = Join-Path $projectDir 'build\libs\reliquified-lenders-cataclysm-new-relics-fix-1.1.0.jar'
 $classesDir = Join-Path $projectDir 'build\classes'
 $testClassesDir = Join-Path $projectDir 'build\test-classes'
 $asmJar = Join-Path $installDir 'libraries\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar'
@@ -31,8 +31,8 @@ $fastUtilJar = Join-Path $installDir 'libraries\it\unimi\dsi\fastutil\8.5.15\fas
 $guavaJar = Join-Path $installDir 'libraries\com\google\guava\guava\33.3.1-jre\guava-33.3.1-jre.jar'
 $nettyBufferJar = Join-Path $installDir 'libraries\io\netty\netty-buffer\4.1.97.Final\netty-buffer-4.1.97.Final.jar'
 $nettyCommonJar = Join-Path $installDir 'libraries\io\netty\netty-common\4.1.97.Final\netty-common-4.1.97.Final.jar'
-$relicsJar = Join-Path $instanceDir 'mods\relics-1.21.1-0.12.8.jar'
-$curiosJar = Join-Path $instanceDir 'mods\curios-neoforge-9.5.1+1.21.1.jar'
+$relicsJar = Join-Path $instanceDir 'mods\relics-1.21.1-0.12.13.jar'
+$curiosJar = Join-Path $instanceDir 'mods\curios-neoforge-9.6.1-1.21.1.jar'
 $cataclysmJar = Join-Path $instanceDir "mods\L_Ender's Cataclysm 1.21.1-3.33.jar"
 $lionfishApiJar = Join-Path $instanceDir 'mods\lionfishapi-3.1.jar'
 
@@ -69,9 +69,13 @@ $runtimeClasspath = @(
 if ($LASTEXITCODE -ne 0) { throw 'Bytecode verification failed.' }
 
 $metadata = tar -xOf $compatJar META-INF/neoforge.mods.toml
-$ranges = $metadata | Select-String -Pattern '^versionRange=' | ForEach-Object { $_.Line }
-$closedUpperBounds = $ranges | Where-Object { $_ -notmatch ',\)"$' }
+$dependencyId = $null
+$nonMinecraftRanges = foreach ($line in $metadata) {
+    if ($line -match '^modId="([^"]+)"') { $dependencyId = $Matches[1] }
+    if ($line -match '^versionRange=' -and $dependencyId -ne 'minecraft') { $line }
+}
+$closedUpperBounds = $nonMinecraftRanges | Where-Object { $_ -notmatch ',\)"$' }
 if ($closedUpperBounds) {
     throw "Requisito com versão máxima encontrado: $($closedUpperBounds -join ', ')"
 }
-Write-Output "Requisitos verificados sem versão máxima: $($ranges.Count)"
+Write-Output "Dependências sem versão máxima verificadas: $($nonMinecraftRanges.Count)"

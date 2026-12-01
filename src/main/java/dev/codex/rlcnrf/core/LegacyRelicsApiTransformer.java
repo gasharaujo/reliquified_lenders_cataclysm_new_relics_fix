@@ -145,6 +145,11 @@ public final class LegacyRelicsApiTransformer implements ITransformer<ClassNode>
                 } else if (instruction instanceof MethodInsnNode node) {
                     node.owner = mapInternalName(node.owner);
                     node.desc = mapDescriptor(node.desc);
+                    if (node.owner.equals("it/hurts/sskirillss/relics/utils/EntityUtils")
+                        && (node.name.equals("resetAttribute") || node.name.equals("removeAttribute"))
+                        && node.desc.startsWith("(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;")) {
+                        node.owner = "dev/codex/rlcnrf/legacy/LegacyEntityAttributes";
+                    }
                 } else if (instruction instanceof InvokeDynamicInsnNode node) {
                     node.desc = mapDescriptor(node.desc);
                     node.bsm = mapHandle(node.bsm);

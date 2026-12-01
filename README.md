@@ -1,5 +1,7 @@
 # Reliquified L_Ender 's Cataclysm new relics fix
 
+Version 1.1.0 adapts legacy ability progression and movement modifiers to Relics 0.12.13.
+
 Compatibility mod for Minecraft 1.21.1 / NeoForge. It rewrites the Relics
 0.10 API references left in Reliquified L_Ender's Cataclysm 0.1.1 and bridges
 the relic definitions, runtime calls, and removed motion packet to Relics 0.12.8.

@@ -140,6 +140,12 @@ function remapClass(classNode) {
                 case AbstractInsnNode.METHOD_INSN:
                     instruction.owner = mapped(instruction.owner);
                     instruction.desc = mapped(instruction.desc);
+                    if (String(instruction.owner) === relicsPrefix + 'utils/EntityUtils'
+                        && (String(instruction.name) === 'resetAttribute' || String(instruction.name) === 'removeAttribute')
+                        && String(instruction.desc).startsWith('(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;')) {
+                        instruction.owner = 'dev/codex/rlcnrf/legacy/LegacyEntityAttributes';
+                        replacements++;
+                    }
                     break;
                 case AbstractInsnNode.INVOKE_DYNAMIC_INSN:
                     instruction.desc = mapped(instruction.desc);
