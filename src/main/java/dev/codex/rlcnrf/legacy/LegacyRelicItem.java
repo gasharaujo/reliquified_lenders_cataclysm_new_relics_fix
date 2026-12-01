@@ -99,7 +99,7 @@ public interface LegacyRelicItem extends IRelicItem, ICurioItem {
     }
 
     default double getStatValue(ItemStack stack, String ability, String stat, int level) {
-        return current(stack).getAbilitiesData().getAbilityData(ability).getStatData(stat).getValueForLevel(level);
+        return LegacyAbilityProgression.statValue(current(stack).getAbilitiesData().getAbilityData(ability).getStatData(stat), level);
     }
 
     default int getStatQuality(ItemStack stack, String ability, String stat) {
@@ -116,7 +116,7 @@ public interface LegacyRelicItem extends IRelicItem, ICurioItem {
     }
 
     default int getAbilityLevel(ItemStack stack, String ability) {
-        return current(stack).getAbilitiesData().getAbilityData(ability).getLevel();
+        return LegacyAbilityProgression.level(current(stack).getAbilitiesData().getAbilityData(ability));
     }
 
     default int getAbilityMaxLevel(ItemStack stack, String ability) {
@@ -148,28 +148,28 @@ public interface LegacyRelicItem extends IRelicItem, ICurioItem {
     }
 
     default boolean isAbilityMaxLevel(ItemStack stack, String ability) {
-        return current(stack).getAbilitiesData().getAbilityData(ability).isMaxLevel();
+        return LegacyAbilityProgression.isMaxLevel(current(stack).getAbilitiesData().getAbilityData(ability));
     }
 
     default boolean isAbilityFlawless(ItemStack stack, String ability) {
         var data = current(stack).getAbilitiesData().getAbilityData(ability);
-        return data.isMaxLevel() && data.calculateQuality() >= data.getMaxQuality();
+        return LegacyAbilityProgression.isMaxLevel(data) && data.calculateQuality() >= data.getMaxQuality();
     }
 
     default boolean mayUpgrade(ItemStack stack, String ability) {
-        return current(stack).getAbilitiesData().getAbilityData(ability).mayUpgrade();
+        return LegacyAbilityProgression.mayUpgrade(current(stack).getAbilitiesData().getAbilityData(ability));
     }
 
     default boolean mayReset(ItemStack stack, String ability) {
-        return current(stack).getAbilitiesData().getAbilityData(ability).mayReset();
+        return LegacyAbilityProgression.mayReset(current(stack).getAbilitiesData().getAbilityData(ability));
     }
 
     default boolean isAbilityUpgradeEnabled(ItemStack stack, String ability) {
-        return current(stack).getAbilitiesData().getAbilityData(ability).isUpgradeEnabled();
+        return LegacyAbilityProgression.isUpgradeEnabled(current(stack).getAbilitiesData().getAbilityData(ability));
     }
 
     default boolean isAbilityResetEnabled(ItemStack stack, String ability) {
-        return current(stack).getAbilitiesData().getAbilityData(ability).isResetEnabled();
+        return LegacyAbilityProgression.isResetEnabled(current(stack).getAbilitiesData().getAbilityData(ability));
     }
 
     default LegacyAbilitiesComponent getAbilitiesComponent(ItemStack stack) {
